@@ -1,0 +1,35 @@
+// Quiz de autoevaluación UD02 · Descubrir 3: técnicas y herramientas para recopilar información
+// Formato GIFT para Moodle: Banco de preguntas > Importar > GIFT
+// Codificación UTF-8 · No calificable
+
+$CATEGORY: $course$/top/Hacking ético/UD02 Footprinting/Descubrir 3
+
+::UD02-11 robots.txt::El fichero robots.txt de una web contiene «Disallow\: /copias/». ¿Qué afirmación es correcta?{
+=Pide a los buscadores que no indexen esa ruta, pero no impide el acceso y además revela que existe#Correcto. Usarlo para ocultar directorios es seguridad por oscuridad.
+~Impide que cualquier usuario acceda a /copias/#Incorrecto. robots.txt no es un mecanismo de control de acceso.
+~Cifra el contenido de /copias/#Incorrecto. robots.txt es un fichero de texto con indicaciones para los crawlers.
+}
+
+::UD02-12 Dorks::¿Qué dork de Google busca ficheros PDF publicados únicamente en el dominio drupalia.es?{
+=site\:drupalia.es filetype\:pdf#Correcto. site\: limita el dominio y filetype\: el tipo de fichero.
+~intitle\:drupalia.es inurl\:pdf#Incorrecto. intitle\: busca en el título de la página e inurl\: en la URL.
+~intext\:"drupalia.es" ".pdf"#Incorrecto. Buscaría páginas que mencionan ese texto, en cualquier dominio.
+}
+
+::UD02-13 Número mágico::Un fichero llamado factura.jpg empieza por los bytes 25 50 44 46 (%PDF). ¿Qué es realmente?{
+=Un documento PDF#Correcto. El número mágico identifica el formato real con independencia de la extensión.
+~Una imagen JPEG#Incorrecto. Un JPEG empieza por FF D8 FF.
+~Un fichero ZIP#Incorrecto. Un ZIP empieza por 50 4B (PK).
+}
+
+::UD02-14 Metagoofil::¿Cuál de estas afirmaciones sobre metagoofil es correcta?{
+=Busca con Google ficheros públicos de un dominio y los descarga, pero no analiza sus metadatos#Correcto. Para el análisis se usa exiftool.
+~Analiza los metadatos de los ficheros locales#Incorrecto. Eso lo hace exiftool.
+~Solo funciona en Windows#Incorrecto. Es de Python y está en Kali. La que solo funciona en Windows es FOCA.
+}
+
+::UD02-15 Git::Un desarrollador subió a GitHub una contraseña y, en el commit siguiente, la sustituyó por una variable de entorno. ¿La contraseña sigue siendo accesible?{
+=Sí, porque permanece en el historial de commits del repositorio#Correcto. Herramientas como Gitleaks o TruffleHog la encontrarían.
+~No, porque el último commit ya no la contiene#Incorrecto. Git conserva todas las versiones anteriores.
+~Solo si el repositorio es privado#Incorrecto. Si el repositorio es público, cualquiera puede revisar su historial.
+}

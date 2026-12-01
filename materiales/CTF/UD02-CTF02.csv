@@ -1,0 +1,50 @@
+name,category,description,value,type,state,max_attempts,flags,tags,hints
+Caso guiado 1 · ¿Quién registró el dominio?,UD02 · DNS,"Archivo adjunto: `C1_whois_hispalia-seguros.com.txt` (salida de `whois`).
+
+¿Qué **estado del dominio** impide que un tercero se lo lleve a otro registrador? Envía `flag{estado}`.
+
+Sigue el caso guiado 1 de tu práctica.
+
+> Además de la flag, rellena la **ficha de razonamiento** del reto. Pregunta a la IA por el *qué* y el *porqué*, nunca por la solución.",50,standard,visible,0,"[{""type"": ""static"", ""content"": ""flag{clientTransferProhibited}"", ""data"": ""case_insensitive""}]","whois,guiado",[]
+Caso guiado 2 · Quién envía y quién recibe,UD02 · DNS,"Archivo adjunto: `C2_dig_hispalia.lab.txt`.
+
+Según el registro **SPF**, ¿qué dirección IPv4 está autorizada a enviar correo en nombre de `hispalia.lab`? Envía `flag{ip}`.
+
+> Además de la flag, rellena la **ficha de razonamiento** del reto. Pregunta a la IA por el *qué* y el *porqué*, nunca por la solución.",50,standard,visible,0,"[{""type"": ""static"", ""content"": ""flag{203.0.113.21}"", ""data"": """"}]","dns,mx,spf,guiado",[]
+Caso guiado 3 · El mapa completo,UD02 · DNS,"Archivo adjunto: `C3_axfr_hispalia.lab.txt` (transferencia de zona permitida por `ns1`).
+
+¿Cuántos registros **A** apuntan a direcciones **privadas** (RFC 1918)? Envía `flag{número}`.
+
+> Además de la flag, rellena la **ficha de razonamiento** del reto. Pregunta a la IA por el *qué* y el *porqué*, nunca por la solución.",50,standard,visible,0,"[{""type"": ""static"", ""content"": ""flag{4}"", ""data"": """"}]","dns,axfr,guiado",[]
+Caso guiado 4 · La extensión miente,UD02 · Archivos,"Archivo adjunto: `C4_presupuesto_2026.pdf`.
+
+Dice ser un PDF, pero no se abre con el visor. Averigua qué es en realidad, ábrelo como lo que es y envía la flag que contiene.
+
+> Además de la flag, rellena la **ficha de razonamiento** del reto. Pregunta a la IA por el *qué* y el *porqué*, nunca por la solución.",50,standard,visible,0,"[{""type"": ""static"", ""content"": ""flag{la_extension_miente}"", ""data"": """"}]","numero-magico,guiado",[]
+Reto 5 · Firmado por…,UD02 · Archivos,"Archivo adjunto: `R5_memoria-hispalia-2025.pdf`, publicado en la web de la empresa.
+
+Averigua el **nombre de usuario** de quien creó el documento. Envía `flag{usuario}`.
+
+> Además de la flag, rellena la **ficha de razonamiento** del reto. Pregunta a la IA por el *qué* y el *porqué*, nunca por la solución.",100,standard,visible,0,"[{""type"": ""static"", ""content"": ""flag{mgarcia}"", ""data"": ""case_insensitive""}]",metadatos,"[{""content"": ""Los documentos guardan información sobre sí mismos que no se ve al abrirlos."", ""cost"": 10}, {""content"": ""Hay una herramienta de Kali que muestra todos los metadatos de casi cualquier formato."", ""cost"": 20}]"
+Reto 6 · Lo que dicen los certificados,UD02 · DNS,"Archivo adjunto: `R6_crtsh_hispalia.lab.json` (exportación de una consulta a crt.sh).
+
+Obtén la lista de nombres únicos que aparecen en los certificados. Uno corresponde a un **servidor de integración continua de desarrollo**. Envía `flag{nombre_completo_del_host}`.
+
+> Además de la flag, rellena la **ficha de razonamiento** del reto. Pregunta a la IA por el *qué* y el *porqué*, nunca por la solución.",100,standard,visible,0,"[{""type"": ""static"", ""content"": ""flag{jenkins-dev.hispalia.lab}"", ""data"": ""case_insensitive""}]",certificate-transparency,"[{""content"": ""El campo que contiene los nombres puede tener varios separados por saltos de línea."", ""cost"": 10}, {""content"": ""Jenkins es una herramienta de integración continua muy conocida."", ""cost"": 20}]"
+Reto 7 · El banner que delata,UD02 · OSINT,"Archivo adjunto: `R7_shodan_org-hispalia.json` (resultados de Shodan, un servicio por línea).
+
+Uno de los servicios **de Hispalia** ejecuta una versión de un servidor **FTP** cuya distribución oficial llegó a contener una **puerta trasera**. Envía `flag{ip}` de ese servicio.
+
+> Cuidado con el alcance: no todo lo que aparece es de Hispalia.
+
+> Además de la flag, rellena la **ficha de razonamiento** del reto. Pregunta a la IA por el *qué* y el *porqué*, nunca por la solución.",100,standard,visible,0,"[{""type"": ""static"", ""content"": ""flag{203.0.113.85}"", ""data"": """"}]","shodan,banner","[{""content"": ""Fíjate en los campos org, product y version de cada línea."", ""cost"": 10}, {""content"": ""Busca en cve.org las versiones de los servidores FTP que aparecen."", ""cost"": 20}]"
+Reto 8 · Git nunca olvida,UD02 · OSINT,"Archivo adjunto: `R8_portal-clientes.bundle` (copia de un repositorio Git que un desarrollador dejó en un servidor público).
+
+La versión actual del código ya no contiene la clave de la pasarela de pagos… pero una versión anterior sí. Envía la clave, que tiene formato `flag{...}`.
+
+> Además de la flag, rellena la **ficha de razonamiento** del reto. Pregunta a la IA por el *qué* y el *porqué*, nunca por la solución.",150,standard,visible,0,"[{""type"": ""static"", ""content"": ""flag{el_historial_lo_recuerda_todo}"", ""data"": """"}]","git,leak","[{""content"": ""Un fichero .bundle se puede clonar con git clone."", ""cost"": 10}, {""content"": ""git log tiene una opción para ver los cambios de cada commit."", ""cost"": 20}]"
+Reto 9 · Cadena OSINT ⭐,UD02 · OSINT,"Archivos adjuntos: `R9_equipo.html` y `R9_instrucciones-pagos.docx`.
+
+Averigua el **nombre completo de la persona que creó el documento** y, con el **patrón de correo** de la empresa, deduce su **correo corporativo**. Envía `flag{correo}`.
+
+> Además de la flag, rellena la **ficha de razonamiento** del reto. Pregunta a la IA por el *qué* y el *porqué*, nunca por la solución.",200,standard,visible,0,"[{""type"": ""static"", ""content"": ""flag{rocio.benitez@hispalia.lab}"", ""data"": ""case_insensitive""}]","metadatos,emails,correlacion","[{""content"": ""Necesitas dos fuentes: una te da el nombre y la otra la regla para formar el correo."", ""cost"": 10}, {""content"": ""Fíjate en cómo se escribe el correo de alguien cuyo apellido lleva tilde."", ""cost"": 20}]"

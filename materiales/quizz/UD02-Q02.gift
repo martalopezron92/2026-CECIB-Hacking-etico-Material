@@ -1,0 +1,32 @@
+// Quiz de autoevaluación UD02 · Descubrir 2: reconocimiento de infraestructura mediante DNS
+// Formato GIFT para Moodle: Banco de preguntas > Importar > GIFT
+// Codificación UTF-8 · No calificable
+
+$CATEGORY: $course$/top/Hacking ético/UD02 Footprinting/Descubrir 2
+
+::UD02-06 Registro MX::Un dominio tiene los registros «MX 10 mail.empresa.lab» y «MX 20 backup.empresa.lab». ¿Qué servidor recibe el correo en condiciones normales?{
+=mail.empresa.lab, porque tiene el número de prioridad más bajo#Correcto. En los registros MX, el número menor indica mayor preferencia.
+~backup.empresa.lab, porque tiene el número más alto#Incorrecto. En MX, el número más alto es el menos preferente.
+~Los dos por igual, de forma alterna#Incorrecto. Solo se reparte por igual si tienen la misma prioridad.
+}
+
+::UD02-07 Whois .es::Para consultar los datos de un dominio .es, la vía que recomienda el libro es...{
+=la web de dominios.es, porque Red.es exige autorización previa para la consulta por línea de comandos#Correcto.
+~el comando whois sin opciones, igual que con un .com#Incorrecto. El TLD .es no ofrece servidor whois público por línea de comandos.
+~lookup.icann.org, porque la ICANN gestiona todos los dominios#Incorrecto. La ICANN gestiona los gTLD; .es depende de Red.es.
+}
+
+::UD02-08 AXFR::Al pedir una transferencia de zona al servidor ns2 de un dominio, la respuesta es «Transfer failed». ¿Qué debe hacer el auditor?{
+=Probar la transferencia con el resto de servidores de nombres del dominio, porque otro puede estar mal configurado#Correcto. El libro insiste en probar todos los NS.
+~Concluir que el dominio no es vulnerable y pasar a otra técnica#Incorrecto. Otro servidor de nombres puede permitir la transferencia.
+~Repetir la petición a ns2 hasta que funcione#Incorrecto. Un servidor con allow-transfer restringido rechazará siempre la petición.
+}
+
+::UD02-09 Certificate Transparency::Descubrir subdominios consultando los registros de Certificate Transparency (por ejemplo, en crt.sh) es una técnica pasiva.{TRUE#Correcto. Se consultan registros públicos de terceros, sin enviar peticiones a los servidores del objetivo.#Incorrecto. Es pasiva: la información está en registros públicos de las autoridades de certificación.}
+
+::UD02-10 Inversa::¿Qué registro DNS se utiliza en la búsqueda inversa para obtener el nombre asociado a una dirección IP?{
+=PTR#Correcto.
+~A#Incorrecto. El registro A hace lo contrario: de nombre a IPv4.
+~CNAME#Incorrecto. El CNAME es un alias de otro nombre.
+~SOA#Incorrecto. El SOA describe la autoridad de la zona.
+}

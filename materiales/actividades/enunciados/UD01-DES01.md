@@ -3,8 +3,7 @@
 **Unidad didáctica 1 — Introducción al hacking ético**
 **Curso de Especialización en Ciberseguridad**
 
-**Contexto:** un cliente os pide un informe breve para su comité de dirección. Quieren entender a
-qué se enfrentan: quién podría atacarles, con qué y aprovechando qué debilidades.
+**Contexto:** un cliente os pide un informe breve para su comité de dirección. Quieren entender a qué se enfrentan: quién podría atacarles, con qué y aprovechando qué debilidades.
 
 ### Bloque A · Amenazas e intrusos 
 

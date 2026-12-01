@@ -1,0 +1,34 @@
+// Quiz de autoevaluación UD02 · Descubrir 1: inteligencia, OSINT y redes anónimas
+// Formato GIFT para Moodle: Banco de preguntas > Importar > GIFT
+// Codificación UTF-8 · No calificable
+
+$CATEGORY: $course$/top/Hacking ético/UD02 Footprinting/Descubrir 1
+
+::UD02-01 Pirámide::Un auditor tiene una lista de 3000 direcciones IP sin ordenar ni analizar. Según la pirámide de la información, ¿en qué nivel está?{
+=Datos#Correcto. Es material no organizado ni analizado.
+~Información#Incorrecto. La información son datos ya organizados y procesados.
+~Conocimiento#Incorrecto. El conocimiento combina información, experiencia e intuición.
+~Inteligencia#Incorrecto. La inteligencia permite tomar una decisión acertada; una lista en bruto no lo permite.
+}
+
+::UD02-02 Fuente abierta::Una fuente abierta (OSINT) es siempre gratuita y digital.{FALSE#Correcto. Fuente abierta significa pública. El registro mercantil o el catastro son públicos y pueden tener coste.#Incorrecto. Fuente abierta significa pública, no gratuita ni digital: el registro mercantil o el catastro pueden tener coste.}
+
+::UD02-03 Disciplinas::Un investigador acude a la cafetería donde desayunan los empleados de una empresa para escuchar sus conversaciones. ¿Qué disciplina de inteligencia está aplicando?{
+=HUMINT#Correcto. Es inteligencia de fuentes humanas.
+~OSINT#Incorrecto. No consulta fuentes públicas, sino personas.
+~SIGINT#Incorrecto. No intercepta señales ni transmisiones.
+~GEOINT#Incorrecto. No trabaja con información geoespacial.
+}
+
+::UD02-04 Tipos de web::El aula virtual (Moodle) del instituto, donde el profesorado sube materiales y solo se entra con usuario y contraseña, forma parte de la...{
+=deep web#Correcto. Es accesible con un navegador normal, pero no está indexada porque requiere autenticación.
+~surface web#Incorrecto. Los buscadores no indexan el contenido tras el inicio de sesión.
+~dark web#Incorrecto. No requiere un cliente específico como Tor.
+}
+
+::UD02-05 Circuito de Tor::En un circuito de Tor sin HTTPS, ¿qué nodo podría leer el contenido de la comunicación con el destino?{
+=El exit relay#Correcto. El nodo de salida descifra la última capa y envía el tráfico al destino; sin HTTPS lo ve en claro, aunque no conoce el origen.
+~El relay de entrada#Incorrecto. Conoce tu IP, pero recibe el mensaje con tres capas de cifrado.
+~El relay intermedio#Incorrecto. No conoce ni el origen ni el destino ni el contenido.
+~Ninguno, Tor cifra de extremo a extremo#Incorrecto. Tor cifra hasta el exit relay; de ahí al destino solo hay cifrado si se usa HTTPS.
+}

@@ -1,0 +1,27 @@
+$ dig axfr @ns1.hispalia.lab hispalia.lab
+
+; <<>> DiG 9.18 <<>> axfr @ns1.hispalia.lab hispalia.lab
+;; global options: +cmd
+hispalia.lab.            3600 IN SOA   ns1.hispalia.lab. sistemas.hispalia.lab. 2026110305 7200 900 1209600 3600
+hispalia.lab.            3600 IN NS    ns1.hispalia.lab.
+hispalia.lab.            3600 IN NS    ns2.hispalia.lab.
+hispalia.lab.            3600 IN MX    10 smtp.hispalia.lab.
+hispalia.lab.            3600 IN A     203.0.113.80
+_ldap._tcp.hispalia.lab. 3600 IN SRV   0 100 389 dc1.hispalia.lab.
+crm.hispalia.lab.        3600 IN A     10.8.0.12
+dc1.hispalia.lab.        3600 IN A     10.8.0.5
+extranet.hispalia.lab.   3600 IN A     203.0.113.82
+ftp.hispalia.lab.        3600 IN A     203.0.113.85
+nas-copias.hispalia.lab. 3600 IN A     172.16.4.20
+ns1.hispalia.lab.        3600 IN A     203.0.113.53
+ns2.hispalia.lab.        3600 IN A     203.0.113.54
+pre.hispalia.lab.        3600 IN CNAME extranet.hispalia.lab.
+smtp.hispalia.lab.       3600 IN A     203.0.113.21
+vpn.hispalia.lab.        3600 IN A     203.0.113.90
+wiki.hispalia.lab.       3600 IN A     10.8.0.30
+www.hispalia.lab.        3600 IN A     203.0.113.80
+hispalia.lab.            3600 IN SOA   ns1.hispalia.lab. sistemas.hispalia.lab. 2026110305 7200 900 1209600 3600
+;; XFR size: 19 records (messages 1, bytes 702)
+
+NOTA: 203.0.113.0/24 es un rango reservado para documentacion (RFC 5737). En este CTF
+representa las IP PUBLICAS de Hispalia.

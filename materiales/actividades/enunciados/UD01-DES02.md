@@ -1,4 +1,4 @@
-# UD1 · Descubrimiento · Test de intrusión: tipos, fases y metodología
+# UD1 · Descubrimiento · Amenazas, ataques y vulnerabilidades
 
 **Unidad didáctica 1 — Introducción al hacking ético**
 **Curso de Especialización en Ciberseguridad**

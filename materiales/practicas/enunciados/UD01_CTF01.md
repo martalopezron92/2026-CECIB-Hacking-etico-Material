@@ -1,6 +1,5 @@
 # Práctica 1 · Mi primer CTF — Retos de criptografía y codificación
 
-
 **Unidad didáctica 01 — Introducción al Hacking Ético**
 **Curso de Especialización en Ciberseguridad**
 

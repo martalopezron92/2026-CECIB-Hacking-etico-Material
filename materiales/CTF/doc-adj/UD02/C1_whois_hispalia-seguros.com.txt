@@ -1,0 +1,25 @@
+$ whois hispalia-seguros.com
+   Domain Name: HISPALIA-SEGUROS.COM
+   Registry Domain ID: 2398811054_DOMAIN_COM-VRSN
+   Registrar WHOIS Server: whois.registrador-ejemplo.net
+   Registrar URL: http://www.registrador-ejemplo.net
+   Updated Date: 2025-06-02T08:14:51Z
+   Creation Date: 2011-04-19T10:02:33Z
+   Registry Expiry Date: 2027-04-19T10:02:33Z
+   Registrar: Registrador Ejemplo Networks, S. L.
+   Registrar IANA ID: 9999
+   Registrar Abuse Contact Email: abuse@registrador-ejemplo.net
+   Domain Status: clientTransferProhibited https://icann.org/epp#clientTransferProhibited
+   Name Server: NS1.HISPALIA-SEGUROS.COM
+   Name Server: NS2.HISPALIA-SEGUROS.COM
+   DNSSEC: unsigned
+...
+Registry Registrant ID: REDACTED FOR PRIVACY
+Registrant Name: REDACTED FOR PRIVACY
+Registrant Organization: Hispalia Seguros, S. A.
+Registrant Country: ES
+...
+Admin Name: REDACTED FOR PRIVACY
+Admin Email: Please query the RDDS service of the Registrar of Record identified in this output
+...
+NOTA: dominio y registrador ficticios, creados para el CTF del curso.

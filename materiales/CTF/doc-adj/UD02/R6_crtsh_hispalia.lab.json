@@ -1,0 +1,112 @@
+[
+ {
+  "issuer_ca_id": 183267,
+  "issuer_name": "C=ES, O=CA Ficticia del Curso, CN=CA Ficticia R3",
+  "common_name": "hispalia.lab",
+  "name_value": "hispalia.lab\nwww.hispalia.lab",
+  "id": 9100000000,
+  "entry_timestamp": "2025-01-10T09:00:00.000",
+  "not_before": "2025-01-10T08:00:00",
+  "not_after": "2026-01-10T08:00:00",
+  "serial_number": "00000000000000000000000000abc123"
+ },
+ {
+  "issuer_ca_id": 183267,
+  "issuer_name": "C=ES, O=CA Ficticia del Curso, CN=CA Ficticia R3",
+  "common_name": "www.hispalia.lab",
+  "name_value": "www.hispalia.lab",
+  "id": 9100000137,
+  "entry_timestamp": "2025-04-10T09:00:00.000",
+  "not_before": "2025-04-10T08:00:00",
+  "not_after": "2026-04-10T08:00:00",
+  "serial_number": "00000000000000000000000000abc124"
+ },
+ {
+  "issuer_ca_id": 183267,
+  "issuer_name": "C=ES, O=CA Ficticia del Curso, CN=CA Ficticia R3",
+  "common_name": "extranet.hispalia.lab",
+  "name_value": "extranet.hispalia.lab",
+  "id": 9100000274,
+  "entry_timestamp": "2025-02-03T09:00:00.000",
+  "not_before": "2025-02-03T08:00:00",
+  "not_after": "2026-02-03T08:00:00",
+  "serial_number": "00000000000000000000000000abc125"
+ },
+ {
+  "issuer_ca_id": 183267,
+  "issuer_name": "C=ES, O=CA Ficticia del Curso, CN=CA Ficticia R3",
+  "common_name": "*.hispalia.lab",
+  "name_value": "*.hispalia.lab",
+  "id": 9100000411,
+  "entry_timestamp": "2025-03-01T09:00:00.000",
+  "not_before": "2025-03-01T08:00:00",
+  "not_after": "2027-03-01T08:00:00",
+  "serial_number": "00000000000000000000000000abc126"
+ },
+ {
+  "issuer_ca_id": 183267,
+  "issuer_name": "C=ES, O=CA Ficticia del Curso, CN=CA Ficticia R3",
+  "common_name": "vpn.hispalia.lab",
+  "name_value": "vpn.hispalia.lab\nvpn-pre.hispalia.lab",
+  "id": 9100000548,
+  "entry_timestamp": "2025-05-20T09:00:00.000",
+  "not_before": "2025-05-20T08:00:00",
+  "not_after": "2026-05-20T08:00:00",
+  "serial_number": "00000000000000000000000000abc127"
+ },
+ {
+  "issuer_ca_id": 183267,
+  "issuer_name": "C=ES, O=CA Ficticia del Curso, CN=CA Ficticia R3",
+  "common_name": "correo.hispalia.lab",
+  "name_value": "correo.hispalia.lab",
+  "id": 9100000685,
+  "entry_timestamp": "2025-06-11T09:00:00.000",
+  "not_before": "2025-06-11T08:00:00",
+  "not_after": "2026-06-11T08:00:00",
+  "serial_number": "00000000000000000000000000abc128"
+ },
+ {
+  "issuer_ca_id": 183267,
+  "issuer_name": "C=ES, O=CA Ficticia del Curso, CN=CA Ficticia R3",
+  "common_name": "extranet.hispalia.lab",
+  "name_value": "extranet.hispalia.lab\nportal-clientes.hispalia.lab",
+  "id": 9100000822,
+  "entry_timestamp": "2025-08-30T09:00:00.000",
+  "not_before": "2025-08-30T08:00:00",
+  "not_after": "2026-08-30T08:00:00",
+  "serial_number": "00000000000000000000000000abc129"
+ },
+ {
+  "issuer_ca_id": 183267,
+  "issuer_name": "C=ES, O=CA Ficticia del Curso, CN=CA Ficticia R3",
+  "common_name": "jenkins-dev.hispalia.lab",
+  "name_value": "jenkins-dev.hispalia.lab",
+  "id": 9100000959,
+  "entry_timestamp": "2025-09-14T09:00:00.000",
+  "not_before": "2025-09-14T08:00:00",
+  "not_after": "2026-09-14T08:00:00",
+  "serial_number": "00000000000000000000000000abc12a"
+ },
+ {
+  "issuer_ca_id": 183267,
+  "issuer_name": "C=ES, O=CA Ficticia del Curso, CN=CA Ficticia R3",
+  "common_name": "www.hispalia.lab",
+  "name_value": "www.hispalia.lab",
+  "id": 9100001096,
+  "entry_timestamp": "2025-10-10T09:00:00.000",
+  "not_before": "2025-10-10T08:00:00",
+  "not_after": "2026-10-10T08:00:00",
+  "serial_number": "00000000000000000000000000abc12b"
+ },
+ {
+  "issuer_ca_id": 183267,
+  "issuer_name": "C=ES, O=CA Ficticia del Curso, CN=CA Ficticia R3",
+  "common_name": "*.hispalia.lab",
+  "name_value": "*.hispalia.lab\nhispalia.lab",
+  "id": 9100001233,
+  "entry_timestamp": "2026-03-01T09:00:00.000",
+  "not_before": "2026-03-01T08:00:00",
+  "not_after": "2027-03-01T08:00:00",
+  "serial_number": "00000000000000000000000000abc12c"
+ }
+]

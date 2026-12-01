@@ -1,0 +1,12 @@
+$ dig @ns1.hispalia.lab hispalia.lab MX +noall +answer
+hispalia.lab.		3600	IN	MX	30 mx3.correo-externo.lab.
+hispalia.lab.		3600	IN	MX	10 smtp.hispalia.lab.
+hispalia.lab.		3600	IN	MX	20 mx2.hispalia.lab.
+
+$ dig @ns1.hispalia.lab hispalia.lab TXT +noall +answer
+hispalia.lab.		3600	IN	TXT	"MS=ms48211937"
+hispalia.lab.		3600	IN	TXT	"v=spf1 ip4:203.0.113.21 include:_spf.correo-externo.lab ~all"
+hispalia.lab.		3600	IN	TXT	"facebook-domain-verification=q8w2e4r6t1y3u5i7o9p0"
+
+$ dig @ns1.hispalia.lab smtp.hispalia.lab A +short
+203.0.113.21
