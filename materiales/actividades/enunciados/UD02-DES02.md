@@ -8,70 +8,69 @@ de su dominio de laboratorio `drupalia.lab`. En la sesión 3 lo atacaréis de ve
 que preparar la **hoja de ruta**: qué registros pedir, a quién, con qué herramientas y qué
 configuraciones erróneas buscar.
 
+## Bloque A · *Whois* y consultas DNS básicas (apartados 2.3, 2.3.1 y 2.3.2)
 
-### Bloque A · Reconocimiento web y *hacking* con buscadores (apartados 2.4.1 y 2.4.2)
+1. ¿Qué información se busca en el reconocimiento DNS? ¿Por qué el libro dice que se puede hacer
+   «en su mayor parte» de forma pasiva?
+2. ¿Qué es el protocolo ***whois*** (RFC 3912)? Explica el papel del **registrante**, el
+   **registrador**, el **operador de registro** y la **ICANN**.
+3. ¿Qué significan los estados `clientTransferProhibited` o `serverDeleteProhibited`? ¿Por qué no
+   funciona `whois` con los dominios `.es` y qué alternativa hay?
+4. Para cada tipo de registro (**A, AAAA, NS, MX, SOA, CNAME, TXT, SRV, PTR**) escribe qué
+   contiene y qué información útil da a un auditor.
+5. ¿Qué hacen las opciones `-t` y `-a` del comando `host`? ¿Y `@servidor`, `+short` y `-x` en
+   `dig`?
 
-1. ¿Qué información se puede encontrar al **descargar un sitio web**? Explica qué hacen las
-   opciones `--recursive`, `--page-requisites`, `--convert-links`, `--domains` y `--no-parent` de
-   `wget`.
-2. ¿Para qué sirven **The Wayback Machine** y los **testigos *online***? ¿Por qué un testigo
-   *online* es mejor prueba en un juicio?
-3. ¿Qué es el fichero **robots.txt**? ¿Por qué usarlo para ocultar directorios es **seguridad por
-   oscuridad**?
-4. ¿Qué es un ***dork***? Explica los operadores `site:`, `filetype:`, `inurl:`, `intitle:` e
-   `intext:` con un ejemplo propio. ¿Qué es la GHDB?
-5. ¿Qué diferencia a un **buscador tecnológico** (Shodan, Censys, ZoomEye) de Google? ¿Por qué
-   su uso se considera pasivo? Explica tres filtros de Shodan.
+> **Prompt sugerido:** «Explícame qué es un registro MX y qué significa el número de prioridad.
+> Después ponme una salida de `dig` inventada con tres servidores MX y pregúntame cuál recibe el
+> correo primero».
 
-> **Prompt sugerido:** «Quiero encontrar con Google los PDF publicados en la web de mi propio
-> instituto. ¿Qué operadores combinarías y por qué? Explícame cada uno antes de darme la cadena».
+### Bloque B · Subdominios: fuerza bruta y certificados (apartados 2.3.3 y 2.3.4)
 
-### Bloque B · Análisis de archivos (apartado 2.4.3)
+1. ¿Por qué muchos subdominios **no aparecen** en los registros DNS públicos? ¿En qué consiste el
+   ***DNS brutting***?
+2. Compara **dnsrecon, dnsenum, dnsdict6, dnsmap, dnswalk, fierce** y **knockpy**: lenguaje y
+   para qué destaca cada una. ¿Por qué dnsdict6 usa IPv6?
+3. ¿Cuál es la **limitación principal** de la fuerza bruta? ¿Qué subdominios nunca encontrará?
+4. ¿Qué es el protocolo **Certificate Transparency** y por qué permite descubrir subdominios?
+5. ¿Qué hacen las opciones `-m` y `-u` de **ct-exposer**? ¿Por qué los dominios *with no DNS
+   record* son los más interesantes?
 
-1. ¿Por qué identificar el formato por la **extensión** es inseguro? Explica el caso del virus
-   ***ILOVEYOU***.
-2. ¿Qué es el **número mágico** de un fichero? ¿Qué hacen los comandos `file` y `hexdump -C`?
-   ¿Cuál es el número mágico de un PNG y de un PDF?
-3. ¿Qué son los **metadatos** y qué información pueden revelar? Explica el ejemplo de **Follina
-   (CVE-2022-30190)**.
-4. ¿Qué diferencia hay entre **exiftool** y **metagoofil**? ¿Por qué el libro recomienda usar
-   metagoofil a través de proxychains?
-5. ¿Por qué `grep "contraseña" *.pdf` no encuentra nada? ¿Qué herramientas extraen texto de PDF e
-   imágenes? ¿Por qué **pixelar** un texto no es una forma segura de ocultarlo?
+> **Prompt sugerido:** «¿Qué diferencia hay entre descubrir subdominios por fuerza bruta y por
+> Certificate Transparency? ¿Cuál deja huella en los servidores del objetivo y cuál no?».
+> Comprueba la respuesta con lo que dice el libro sobre técnicas pasivas.
 
-> **Prompt sugerido:** «Explícame qué metadatos guarda un documento de Word y cuáles podrían
-> servirle a un atacante. Después hazme tres preguntas para comprobar que lo he entendido».
+### Bloque C · Transferencias de zona, *cache snooping* e inversa (apartados 2.3.5 a 2.3.11)
 
-### Bloque C · Personas, filtraciones y *frameworks* (apartados 2.4.4 a 2.4.6)
+1. ¿Qué es una **transferencia de zona**? Diferencia entre **AXFR** e **IXFR**.
+2. ¿Qué configuración errónea permite a cualquiera pedir la transferencia? Explica qué hace la
+   directiva `allow-transfer` en el `named.conf` de BIND.
+3. ¿Por qué el libro insiste en probar la transferencia con **todos** los servidores de nombres
+   del dominio? ¿Qué es `zonetransfer.me` y quién lo creó?
+4. ¿Qué es el ***DNS cache snooping*** y para qué serviría en una campaña de ingeniería social?
+5. ¿Qué es la **búsqueda inversa** de direcciones IP y el registro **PTR**? ¿Qué es el ***shared
+   hosting*** y por qué supone un riesgo?
+6. ¿Qué aportan **Sublist3r, Spiderfoot** y **dnsdumpster.com**? ¿Qué modo de Spiderfoot es el
+   más silencioso?
 
-1. ¿Para qué quiere un *hacker* ético la **información personal** de los empleados? ¿Qué hacen
-   **Hunter**, **Infoga** e **IKY**? ¿Qué es el «patrón más común» que muestra Hunter?
-2. ¿Qué hace **Sherlock**? ¿Por qué coincidir el *nickname* no garantiza que sea la misma persona?
-3. ¿Qué es un ***leak***? ¿Qué ofrece **Have I Been Pwned**? ¿Qué es un sitio ***paste***?
-4. ¿Por qué un secreto subido a **GitHub** sigue siendo accesible aunque se borre en un *commit*
-   posterior? ¿Qué hacen **Gitleaks**, **TruffleHog** y **GitDump**?
-5. Compara **OSRFramework, theHarvester, recon-ng, FOCA** y **Maltego**: autor, qué hace cada uno
-   y una limitación.
-
-> **Prompt sugerido:** «Explícame cómo funciona el historial de Git y por qué borrar una
-> contraseña en un *commit* nuevo no la elimina. Usa un ejemplo con dos *commits*».
+> **Prompt sugerido:** «Te pego un fragmento de `named.conf` [copia el del libro]. Explícame
+> línea a línea qué hace y qué pasaría si `allow-transfer` dijera `any`».
 
 ### Glosario de la sesión
 
 | Término | Definición con tus palabras | Ejemplo |
 |---|---|---|
-| robots.txt | | |
-| Seguridad por oscuridad | | |
-| *Dork* / GHDB | | |
-| Buscador tecnológico / *banner* | | |
-| Número mágico | | |
-| Metadatos | | |
-| OCR | | |
-| *Leak* / *paste* | | |
-| Historial de Git | | |
-| *Framework* de OSINT | | |
+| *Whois* | | |
+| Registrante / registrador | | |
+| Registro MX | | |
+| Registro TXT (SPF) | | |
+| *DNS brutting* | | |
+| Certificate Transparency | | |
+| AXFR / IXFR | | |
+| `allow-transfer` | | |
+| *DNS cache snooping* | | |
+| Registro PTR / *shared hosting* | | |
 
----
 
 ## Autoevaluación al final de cada sesión
 
