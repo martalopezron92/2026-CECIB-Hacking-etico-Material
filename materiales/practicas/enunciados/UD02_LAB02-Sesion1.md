@@ -1,4 +1,5 @@
-# Laboratorio UD02 · Sesión 01 — Anonimato y reconocimiento DNS de *Drupalia, S. L.*
+# Laboratorio UD02 · Sesión 01
+## Anonimato y reconocimiento DNS de *Drupalia, S. L.*
 
 **Unidad didáctica 02 — Recopilación de información o *footprinting***
 **Curso de Especialización en Ciberseguridad**
@@ -6,7 +7,7 @@
 > **Modalidad:** equipo de 3 personas con roles.
 > **Duración:** una sesión de 120 minutos.
 > **Requisito:** Kali de la Misión 0 con Docker y el laboratorio desplegado con la
-> [ficha de despliegue](./Despliegue-laboratorio-UD02-ALUMNADO.md) (lo hacéis al principio de esta
+> [ficha de despliegue](../../apuntes/UD02_Despliegue_laboratorio.md) (lo hacéis al principio de esta
 > sesión).
 > **Entregable:** esta sesión no se entrega por separado. Todo lo que anotéis hoy es la primera mitad
 > del **informe de footprinting** que entregaréis al final de la Sesión 02, con la
@@ -72,9 +73,9 @@ flowchart LR
     style E fill:#d1e7dd,stroke:#198754
 ```
 
-| Fase | Pregunta que resuelves | Nivel de la técnica | Apartado del libro |
+| Fase | Pregunta que resuelves | Nivel de la técnica | Apartado de los apuntes |
 |---|---|---|---|
-| **A · Anonimato** | ¿Qué IP ve el servidor cuando me conecto a través de Tor? | — (preparación) | 2.2 y práctica 2.1 |
+| **A · Anonimato** | ¿Qué IP ve el servidor cuando me conecto a través de Tor? | — (preparación) | 2.2|
 | **B · Consultas básicas** | ¿Quién registró el dominio? ¿Qué servidores de correo, nombres y servicios anuncia? | Pasivo / semipasivo | 2.3.1 |
 | **C · Transferencia de zona** | ¿Alguno de los servidores de nombres entrega la zona completa a cualquiera? | Semipasivo | 2.3.3 |
 | **D · Fuerza bruta e inversa** | Si no hay transferencia, ¿cuántos nombres puedo descubrir igualmente? | Semipasivo (ruidoso) | 2.3.2 y 2.3.3 |
@@ -90,7 +91,7 @@ flowchart LR
 | Rol | Qué haces |
 |---|---|
 | 🖥️ **Operador** | Despliegas el laboratorio y ejecutas los comandos. **Antes de cada uno**, dices en voz alta qué hace y qué esperas obtener |
-| 🔎 **Investigador** | Consultas el libro y la IA, interpretas las salidas y propones el siguiente paso |
+| 🔎 **Investigador** | Consultas los apuntes y la IA, interpretas las salidas y propones el siguiente paso |
 | 📝 **Documentalista** | Guardas comando + salida + captura de cada hallazgo y vas rellenando la plantilla del informe |
 
 > Los roles **rotan** respecto a la UD01: quien fue operador pasa a investigador, y así
@@ -101,7 +102,7 @@ flowchart LR
 ## 5. Las fases, una a una
 
 En cada fase tienes **qué buscar**, **con qué herramientas** y **qué preguntas** debes poder
-responder. Los comandos exactos los construís vosotros con el libro, la página de manual (`man`) y
+responder. Los comandos exactos los construís vosotros con los apuntes, la página de manual (`man`) y
 la IA como tutora.
 
 ### Fase A · Anonimato con Tor y proxychains (15 min)
@@ -114,7 +115,7 @@ y no con la de tu centro.
 
 **Pasos orientativos:**
 
-1. Instala y arranca el servicio `tor` (práctica 2.1 del libro).
+1. Instala y arranca el servicio `tor`.
 2. Revisa la última línea de `/etc/proxychains4.conf`: ¿a qué dirección y puerto envía el tráfico?
 3. Consulta tu IP pública **sin** Tor y **con** Tor y compara las dos respuestas.
 
@@ -188,7 +189,7 @@ averiguar igualmente? Trabajad **solo contra `ns2`** (que ya no transfiere) para
 **Qué buscas:** reconstruir la zona sin transferencia.
 
 **Herramientas:** `dnsrecon -t brt -D <diccionario>`, `dnsrecon -r <rango> -t rvl`, o un bucle
-`for` con `host` (apartado 2.3.2 del libro).
+`for` con `host` (apartado 2.3.2 de los apuntes).
 
 **Pasos orientativos:**
 
@@ -256,7 +257,7 @@ La regla es siempre la misma: **la IA explica, tú ejecutas y decides.**
 | Tiempo | Qué haces |
 |---|---|
 | 0–10 | **Briefing:** la profesora lee el encargo y el alcance. Confirmáis roles y la norma de oro |
-| 10–25 | **Despliegue** con la [ficha de despliegue](./Despliegue-laboratorio-UD02-ALUMNADO.md) (cotejo D1–D4) |
+| 10–25 | **Despliegue** con la [ficha de despliegue](../../apuntes/UD02_Despliegue_laboratorio.md) (cotejo D1–D4) |
 | 25–40 | **Fase A · Anonimato con Tor y proxychains** |
 | 40–55 | **Fase B · Consultas básicas** |
 | 55–75 | **Fase C · Transferencia de zona** |

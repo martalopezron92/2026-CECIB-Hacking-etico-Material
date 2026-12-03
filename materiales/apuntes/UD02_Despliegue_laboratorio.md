@@ -4,10 +4,11 @@
 **Curso de Especialización en Ciberseguridad**
 
 > **Para quién:** el **operador** de cada equipo, al inicio de la Sesión 01 del laboratorio.
-> **Duración:** 10–15 minutos.
-> **Requisitos:** tu Kali de la Misión 0 con **Docker** instalado
-> ([guía de Docker](../ALUMNADO/04-Guia-conexion-CTFd-y-Docker.md), parte 2) y conexión a Internet
-> la primera vez (para descargar dos imágenes oficiales: `ubuntu/bind9` y `nginx:alpine`).
+> **Duración:** 10–15 minutos si Kali ya está preparada; **25–30 minutos** si hay que configurar
+> la red e instalar Docker por primera vez (apartado 2).
+> **Requisitos:** tu máquina virtual Kali de la Misión 0, con **conexión a Internet** (adaptador
+> de red en modo **NAT**) y **Docker + Docker Compose** instalados. Una Kali recién instalada
+> **no** trae Docker: el apartado 2 explica cómo dejarla lista.
 > **Resultado:** tres contenedores en una red privada de Docker dentro de tu Kali, que simulan la
 > infraestructura pública de *Drupalia, S. L.*
 
@@ -54,18 +55,160 @@ flowchart LR
 
 ---
 
-## 2. Despliegue paso a paso
+## 2. Prerrequisitos · Preparar Kali antes del despliegue
+
+Antes de lanzar el *script*, tu Kali debe cumplir **tres condiciones**, en este orden. Cada una
+depende de la anterior: sin red no se puede instalar Docker, y sin permisos sobre Docker no se
+puede desplegar.
+
+```mermaid
+flowchart TD
+    A([Inicio]) --> B{"¿ping google.com<br/>responde?"}
+    B -- No --> B1["2.1 · Adaptador de la VM en NAT<br/>reiniciar NetworkManager<br/>revisar DNS"]
+    B1 --> B
+    B -- Sí --> C{"¿docker --version<br/>funciona?"}
+    C -- No --> C1["2.2 · apt update<br/>apt install docker.io docker-compose<br/>systemctl enable --now docker"]
+    C1 --> C
+    C -- Sí --> D{"¿docker ps funciona<br/>sin sudo?"}
+    D -- No --> D1["2.3 · usermod -aG docker $USER<br/>newgrp docker o cerrar sesión"]
+    D1 --> D
+    D -- Sí --> E([Apartado 3 · Despliegue])
+    style B1 fill:#fff3cd,stroke:#ffc107
+    style C1 fill:#fff3cd,stroke:#ffc107
+    style D1 fill:#fff3cd,stroke:#ffc107
+    style E fill:#d1e7dd,stroke:#198754
+```
+
+| # | Condición | Comprobación rápida | Resultado correcto |
+|---|---|---|---|
+| 2.1 | Kali tiene red y resuelve nombres | `ping -c3 8.8.8.8` y `ping -c3 google.com` | `3 packets transmitted, 3 received` en ambos |
+| 2.2 | Docker y Compose están instalados y arrancados | `docker --version` y `docker compose version` | Muestran versión, sin `command not found` |
+| 2.3 | Tu usuario puede usar Docker sin `sudo` | `docker ps` | Una tabla (vacía) con `CONTAINER ID … NAMES` |
+
+> Si las tres comprobaciones ya son correctas, salta directamente al
+> [apartado 3](#3-despliegue-paso-a-paso).
+
+### 2.1. Red: adaptador en modo NAT y resolución DNS
+
+**Por qué.** En el aula, la VM suele estar configurada con «Red interna» o «Solo anfitrión» para
+aislarla. Esos modos **no dan salida a Internet**, y `apt` y Docker necesitan descargar paquetes e
+imágenes. El modo **NAT** permite que Kali salga a Internet a través del equipo anfitrión sin
+quedar expuesta a la red del aula.
+
+| Modo del adaptador | ¿Salida a Internet? | ¿Visible desde la red del aula? | Uso en el curso |
+|---|---|---|---|
+| **NAT** | ✅ Sí | ❌ No | **El que necesitas para este despliegue** |
+| Adaptador puente (*bridged*) | ✅ Sí | ⚠️ Sí | Solo si la docente lo indica |
+| Red interna / Solo anfitrión | ❌ No | ❌ No | Laboratorios aislados sin Internet |
+
+**Paso A · Cambiar el adaptador a NAT** (con la VM apagada o en caliente):
+
+| Hipervisor | Ruta |
+|---|---|
+| **VirtualBox** | Seleccionar la VM → **Configuración** → **Red** → **Adaptador 1** → «Conectado a: **NAT**» → Aceptar |
+| **VMware Workstation / Player** | **VM** → **Settings** → **Network Adapter** → **NAT: Used to share the host's IP address** → OK |
+
+**Paso B · Reiniciar la red dentro de Kali:**
+
+```bash
+sudo systemctl restart NetworkManager
+ip -brief address                  # eth0 debe tener una IP (VirtualBox NAT: 10.0.2.15)
+```
+
+**Paso C · Verificar conectividad y DNS** (son dos pruebas distintas):
+
+```bash
+ping -c3 8.8.8.8                   # 1) ¿Hay salida a Internet? (prueba por IP)
+ping -c3 google.com                # 2) ¿Funciona la resolución de nombres? (prueba por nombre)
+```
+
+| `ping 8.8.8.8` | `ping google.com` | Diagnóstico | Qué hacer |
+|---|---|---|---|
+| ✅ Responde | ✅ Responde | Red y DNS correctos | Continúa en 2.2 |
+| ✅ Responde | ❌ `Temporary failure in name resolution` | Hay red, pero **falla el DNS** | Solución alternativa de DNS (abajo) |
+| ❌ `Network is unreachable` | ❌ | **No hay red** | Revisa el paso A y repite el paso B |
+
+**Solución alternativa para el DNS.** Si hay red pero no se resuelven nombres, indica a Kali un
+servidor DNS público editando `/etc/resolv.conf`:
+
+```bash
+echo "nameserver 8.8.8.8" | sudo tee /etc/resolv.conf
+ping -c3 google.com
+```
+
+> **Ojo:** NetworkManager puede regenerar `/etc/resolv.conf` al reiniciar la red o la VM. Si el
+> problema vuelve, repite el comando. Es una solución de aula, no una configuración permanente.
+
+### 2.2. Instalar Docker y Docker Compose
+
+**Por qué.** Kali **no incluye Docker** de serie. Además, el nombre del paquete es distinto al de
+otras distribuciones, lo que provoca errores frecuentes:
+
+| Paquete | ¿Instalar? | Comentario |
+|---|---|---|
+| `docker.io` | ✅ Sí | **Motor de Docker** empaquetado por Debian/Kali. Es el que hay que instalar |
+| `docker-compose` | ✅ Sí | Docker Compose **v2**. Proporciona `docker compose` (*plugin*) y `docker-compose` |
+| `docker-cli` | ❌ No lo instales | Nombre propio de otras distribuciones. En Kali suele responder `Unable to locate package`; el cliente ya viene con `docker.io` |
+| `podman-docker` | ❌ No lo instales | Emula Docker sobre Podman. Puede no existir en tu Kali y no sirve para este laboratorio |
+
+**Instalación** (requiere haber superado 2.1):
+
+```bash
+sudo apt update
+sudo apt install -y docker.io docker-compose
+sudo systemctl enable --now docker       # arranca Docker ahora y en cada inicio de Kali
+```
+
+**Comprobación:**
+
+```bash
+docker --version                         # p. ej.: Docker version 27.x.x, build …
+docker compose version                   # p. ej.: Docker Compose version 2.x.x
+systemctl is-active docker               # debe responder: active
+```
+
+> **¿`docker compose` o `docker-compose`?** El *script* del anexo usa **`docker compose`** (con
+> espacio, Compose v2) y necesita la v2 porque el fichero `docker-compose.yml` incluye la clave
+> `name:`. El paquete `docker-compose` de Kali instala la v2, así que ambas formas funcionan. Si en
+> tu sistema solo funciona `docker-compose` (con guion), el *script* lo detecta y lo usa
+> automáticamente. Si `docker-compose version` muestra una versión **1.x**, avisa a la docente.
+
+### 2.3. Permisos: usar Docker sin `sudo`
+
+**Por qué.** Docker se controla a través del *socket* `/var/run/docker.sock`, que solo pueden usar
+`root` y los miembros del grupo `docker`. Recién instalado, tu usuario **no** pertenece a ese
+grupo, así que cualquier orden `docker` falla con `permission denied`.
+
+```bash
+sudo usermod -aG docker $USER            # añade tu usuario al grupo docker
+newgrp docker                            # aplica el grupo en ESTA terminal
+docker ps                                # ya no debe pedir sudo
+```
+
+> `newgrp docker` solo afecta a la terminal en la que lo ejecutas. Para que se aplique en todas,
+> **cierra la sesión de Kali y vuelve a entrar** (o reinicia la VM). Comprueba con `id` que
+> aparece `docker` en la lista de grupos.
+
+> **Reflexión de seguridad.** Pertenecer al grupo `docker` equivale en la práctica a tener
+> privilegios de `root` en la máquina: quien controla el *socket* puede montar `/` en un
+> contenedor. Es aceptable en tu VM de laboratorio, pero en una auditoría real un usuario
+> en el grupo `docker` es un **vector de escalada de privilegios** que conviene reportar.
+
+---
+
+## 3. Despliegue paso a paso
 
 ### Paso 1 · Comprobar los requisitos (2 min)
 
 ```bash
 docker --version && docker compose version
 git --version && python3 --version
-sudo systemctl start docker        # si Docker no estaba arrancado
+docker ps                                # sin sudo y sin errores
 ```
 
-> Si `docker` pide `sudo`, añade tu usuario al grupo (`sudo usermod -aG docker $USER`) y cierra y
-> abre la sesión, como en la guía de Docker. Mientras tanto, puedes lanzar el *script* con `sudo`.
+> Si algo falla aquí, vuelve al [apartado 2](#2-prerrequisitos--preparar-kali-antes-del-despliegue)
+> o consulta la [tabla de problemas](#5-resolución-de-problemas). En una Kali estándar, `git` y
+> `python3` ya vienen instalados; si no, `sudo apt install -y git python3`.
 
 ### Paso 2 · Crear el *script* de despliegue (3 min)
 
@@ -87,7 +230,8 @@ nano despliegue-ud02.sh          # pega el contenido del anexo, guarda con Ctrl+
 bash despliegue-ud02.sh
 ```
 
-Al final debe aparecer:
+La primera vez descargará las imágenes `ubuntu/bind9` y `nginx:alpine` (necesita Internet). Al
+final debe aparecer:
 
 ```text
  Container ud02-ns1 Started
@@ -129,7 +273,7 @@ ping -c1 www.drupalia.lab
 
 ---
 
-## 3. Gestión del laboratorio
+## 4. Gestión del laboratorio
 
 | Quiero… | Comando (desde `~/lab-ud02`) |
 |---|---|
@@ -140,33 +284,90 @@ ping -c1 www.drupalia.lab
 | Volver al estado inicial | `docker compose down` y `bash ~/ud02/despliegue-ud02.sh` |
 | Borrarlo del todo al acabar la unidad | `docker compose down --rmi all` · `rm -rf ~/lab-ud02` · quitar la línea de `/etc/hosts` |
 
+> Si en tu Kali solo funciona `docker-compose` (con guion), usa esa forma en todos los comandos de
+> la tabla: `docker-compose ps`, `docker-compose stop`, etc.
+
 > **Los *logs* son parte del aprendizaje.** Después de cada técnica, mira `docker logs ud02-web` o
 > `docker logs ud02-ns1`. Verás qué técnicas dejan rastro en el servidor del objetivo y cuáles no.
 > Es la diferencia entre reconocimiento **pasivo** y **activo**.
 
+> **Cambio de red durante el laboratorio.** Una vez descargadas las imágenes, el laboratorio
+> funciona **sin Internet**: la red `ud02net` es interna a Kali. Si la docente te pide volver a
+> «Red interna» tras el despliegue, los contenedores seguirán respondiendo.
+
 ---
 
-## 4. Problemas frecuentes
+## 5. Resolución de problemas
 
-| Síntoma | Causa probable | Solución |
+Los errores aparecen en el orden en que suelen presentarse en una Kali recién instalada. Busca el
+**texto exacto** del mensaje en la primera columna.
+
+### 5.1. Red y DNS
+
+| Mensaje de error (texto exacto) | Causa | Solución |
 |---|---|---|
-| `permission denied … docker.sock` | Tu usuario no está en el grupo `docker` | `sudo bash despliegue-ud02.sh` o añadirte al grupo y reiniciar sesión |
+| `Temporary failure resolving 'http.kali.org'` (al hacer `sudo apt update`) | Kali no tiene salida a Internet o no resuelve nombres. Lo más habitual: adaptador en «Red interna» o «Solo anfitrión» | Adaptador en **NAT** → `sudo systemctl restart NetworkManager` → `ping -c3 8.8.8.8` y `ping -c3 google.com` ([2.1](#21-red-adaptador-en-modo-nat-y-resolución-dns)) |
+| `ping: google.com: Temporary failure in name resolution` | Hay red, pero el DNS no funciona | `echo "nameserver 8.8.8.8" \| sudo tee /etc/resolv.conf` |
+| `ping: connect: Network is unreachable` | Kali no tiene IP ni ruta por defecto | Revisa el modo NAT del hipervisor y que el cable virtual esté «conectado»; reinicia NetworkManager |
+| `pull access denied` o la descarga de imágenes se queda parada | Sin Internet al lanzar el *script* | Igual que la primera fila; después relanza el *script* |
+
+**Ejemplo real del fallo y su corrección:**
+
+```text
+$ sudo apt update
+Err:1 http://http.kali.org/kali kali-rolling InRelease
+  Temporary failure resolving 'http.kali.org'
+W: Failed to fetch http://http.kali.org/kali/dists/kali-rolling/InRelease
+   Temporary failure resolving 'http.kali.org'
+
+# → VirtualBox: Configuración > Red > Adaptador 1 > NAT
+$ sudo systemctl restart NetworkManager
+$ ping -c3 google.com
+3 packets transmitted, 3 received, 0% packet loss
+$ sudo apt update
+Get:1 http://kali.download/kali kali-rolling InRelease [41.5 kB]
+...
+```
+
+### 5.2. Instalación de Docker
+
+| Mensaje de error (texto exacto) | Causa | Solución |
+|---|---|---|
+| `docker: command not found` | Docker no está instalado (Kali no lo trae de serie) | `sudo apt update && sudo apt install -y docker.io docker-compose` ([2.2](#22-instalar-docker-y-docker-compose)) |
+| `E: Unable to locate package docker-cli` | Ese paquete no está disponible en Kali | Instala `docker.io` |
+| `E: Unable to locate package podman-docker` | Ese paquete no está disponible en Kali (y no es el adecuado) | Instala `docker.io` |
+| `E: Unable to locate package docker.io` | No se ha ejecutado `apt update` o no hay red | `sudo apt update` (y, si falla, apartado 5.1) |
+| `docker: 'compose' is not a docker command.` | Falta Docker Compose v2 | `sudo apt install -y docker-compose`; si persiste, el *script* usará `docker-compose` |
+| `Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?` | El servicio Docker está parado | `sudo systemctl enable --now docker` |
+
+### 5.3. Permisos y despliegue
+
+| Mensaje de error (texto exacto) | Causa | Solución |
+|---|---|---|
+| `permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock` | Tu usuario no pertenece al grupo `docker` | `sudo usermod -aG docker $USER` y después `newgrp docker`, o cierra la sesión y vuelve a entrar ([2.3](#23-permisos-usar-docker-sin-sudo)) |
+| Sigue el `permission denied` tras `usermod` | El grupo no se aplica hasta abrir una sesión nueva | `newgrp docker` en la terminal actual, o cerrar sesión / reiniciar la VM. Verifica con `id` |
 | `Pool overlaps with other one on this address space` | Ya existe una red Docker con `172.30.2.0/24` | `docker network ls` y borra la red antigua (`docker network rm …`) |
 | `dig` responde `connection timed out` | Los contenedores no están arrancados | `cd ~/lab-ud02 && docker compose up -d` |
-| `pull access denied` o se queda descargando | Sin Internet en Kali | Comprueba el adaptador NAT de Kali (Misión 0) |
-| `curl` devuelve la página pero el navegador no | Falta la línea en `/etc/hosts` | Paso 5 |
+| `curl` devuelve la página pero el navegador no | Falta la línea en `/etc/hosts` | Paso 5 del apartado 3 |
 | Al relanzar el *script* falla `git` | Restos de un despliegue anterior | `rm -rf /tmp/drupalia-git` y relanzar |
+
+> **Uso de la IA como acompañante.** Si aparece un error que no está en estas tablas, pega a la IA
+> **el mensaje exacto y el comando que lo produjo** (nunca el contenido del *script* con las zonas
+> DNS) y pídele que te explique la causa antes de darte la solución. Anota en el informe el error,
+> la causa y cómo lo resolviste: el diagnóstico también es una competencia evaluable.
 
 ---
 
-## 5. Lista de cotejo del despliegue
+## 6. Lista de cotejo del despliegue
 
 | Hito | Evidencia | ✔ |
 |---|---|---|
-| D1 · Docker funciona en Kali | `docker --version` | ☐ |
-| D2 · Tres contenedores `Up` | Captura de `docker ps` | ☐ |
-| D3 · El DNS responde | `dig @172.30.2.53 drupalia.lab SOA +short` | ☐ |
-| D4 · La web responde por nombre | `curl -sI http://www.drupalia.lab/` | ☐ |
+| P1 · Kali con red y DNS | `ping -c3 google.com` responde | ☐ |
+| P2 · Docker y Compose instalados | `docker --version` y `docker compose version` | ☐ |
+| P3 · Docker sin `sudo` | `docker ps` sin errores | ☐ |
+| D1 · Tres contenedores `Up` | Captura de `docker ps` | ☐ |
+| D2 · El DNS responde | `dig @172.30.2.53 drupalia.lab SOA +short` | ☐ |
+| D3 · La web responde por nombre | `curl -sI http://www.drupalia.lab/` | ☐ |
 
 ---
 
@@ -180,6 +381,15 @@ Copia **todo** el bloque, desde `#!/usr/bin/env bash` hasta la última línea.
 # Crea ~/lab-ud02 con dos servidores DNS (ns1 vulnerable, ns2 bien configurado) y un servidor web.
 # Uso: bash despliegue-ud02.sh      (requiere docker, docker compose, git y python3)
 set -euo pipefail
+
+# ---------- 0. Comprobaciones previas ----------
+for c in docker git python3; do
+  command -v "$c" >/dev/null || { echo "ERROR: falta '$c'. Revisa el apartado 2 de la ficha."; exit 1; }
+done
+if docker compose version >/dev/null 2>&1; then COMPOSE="docker compose"
+elif command -v docker-compose >/dev/null; then COMPOSE="docker-compose"
+else echo "ERROR: falta Docker Compose. Ejecuta: sudo apt install -y docker-compose"; exit 1; fi
+docker info >/dev/null 2>&1 || { echo "ERROR: no se puede hablar con Docker (servicio parado o permisos). Revisa los apartados 2.2 y 2.3."; exit 1; }
 LAB="$HOME/lab-ud02"
 mkdir -p "$LAB"/{zones,ns1,ns2,web/www/privado,web/www/copias,web/www/docs,web/dev,web/conf}
 cd "$LAB"
@@ -491,7 +701,7 @@ cd "$LAB"
 
 # ---------- 6. Arranque ----------
 chmod -R a+rX "$LAB"
-docker compose up -d
+$COMPOSE up -d
 echo
 echo "Laboratorio UD02 desplegado:"
 echo "  ns1 (vulnerable) 172.30.2.53 · ns2 (seguro) 172.30.2.54 · web 172.30.2.80"
